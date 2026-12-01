@@ -143,3 +143,20 @@ For a stable setup: Google Cloud Console → create project → enable **YouTube
 YOUTUBE_API_KEY=your_key_here
 ```
 (Existing `household.db` upgrades automatically - no need to delete it.)
+
+
+## Running the tests
+
+The automated tests are in `run_tests.py`. They use a scripted fake LLM and a
+temporary database, so they need no Groq API key and no internet connection.
+
+```bash
+cd house-ai-backend
+pip install -r requirements.txt
+python run_tests.py .
+```
+
+The script runs 25 test cases (T01–T25) covering the database, signup and login,
+sessions, history, dashboard statistics, every agent and the full graph. It prints
+`Pass` or `Fail` for each test, then a summary line such as `25/25 passed`, and
+saves the results to `results.json`.

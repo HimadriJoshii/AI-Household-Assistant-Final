@@ -1,7 +1,7 @@
 import json
 
 from langchain_core.messages import SystemMessage, HumanMessage #system message:system prompt, Human Message: Human prompt
-from intent_ai_agent import HouseState, llm
+from intent_ai_agent import HouseState, llm, clean_json
 
 #System prompt for food agent
 FOOD_SAFETY_AGENT_PROMPT = """You are a food safety expert in a smart household assistant. Your primary role is to assess the safety and freshness of food items based on the user's query and provide practical recommendations. You should fill the following fields in a JSON format: 'food_item', 'expiry_status', 'expiry_date', 'safety_status', and 'recommendation'.
@@ -73,7 +73,7 @@ def food_safety_agent(state: HouseState) -> HouseState:
     ])
 
     try:
-        parsed_response = json.loads(response.content) # converts the json string into dictionary
+        parsed_response = json.loads(clean_json(response.content)) # converts the json string into dictionary
 
         state['food_item'] = parsed_response.get('food_item', state['food_item'])
         state['expiry_status'] = parsed_response.get('expiry_status', state['expiry_status'])

@@ -4,7 +4,7 @@ import json
 from langchain_core.messages import SystemMessage, HumanMessage
 
 #import the shared state and chatgroq instance
-from intent_ai_agent import HouseState, llm
+from intent_ai_agent import HouseState, llm, clean_json
 
 #system prompt
 APPLIANCE_AGENT_SYSTEM_PROMPT = """
@@ -186,7 +186,7 @@ def appliance_agent_node(state: HouseState)-> HouseState:
 
     #parsing json because llm returns string
     try:
-        result = json.loads(response_text)
+        result = json.loads(clean_json(response_text))
 
         #appliance information
         state["device"] = result.get("device", "Unknown")

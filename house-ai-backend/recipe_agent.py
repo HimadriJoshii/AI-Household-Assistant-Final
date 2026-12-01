@@ -1,7 +1,7 @@
 import json
 
 from langchain_core.messages import SystemMessage, HumanMessage #system message:system prompt, Human Message: Human prompt
-from intent_ai_agent import HouseState, llm
+from intent_ai_agent import HouseState, llm, clean_json
 
 RECIPE_AGENT_PROMPT = """You are a culinary expert and recipe generator for a smart household assistant. Your role is to create delicious and practical recipes based on the user's request and any specified food items. The output should be a structured JSON object containing all the details of the recipe. You should prioritize using the `food_item` provided in the context, if available, to ensure relevant recipes. If no specific food item is mentioned, generate a general recipe based on the user's query. Ensure the recipe is suitable for cooking at home. Handle cases where the food item might be generic or if the user is just asking for recipe ideas.
 
@@ -100,7 +100,7 @@ def recipe_agent(state: HouseState) -> HouseState:
     ])
 
     try:
-        parsed_response = json.loads(response.content)
+        parsed_response = json.loads(clean_json(response.content))
         state['recipe_name'] = parsed_response.get('recipe_name', '')
         state['ingredients'] = parsed_response.get('ingredients', [])
         state['instructions'] = parsed_response.get('instructions', [])

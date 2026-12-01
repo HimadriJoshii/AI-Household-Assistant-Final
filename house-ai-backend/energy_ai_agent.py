@@ -4,7 +4,7 @@ import json
 from langchain_core.messages import SystemMessage, HumanMessage
 
 #import the shared state and chatgroq instance
-from intent_ai_agent import HouseState, llm
+from intent_ai_agent import HouseState, llm, clean_json
 
 #system prompt
 ENERGY_AGENT_SYSTEM_PROMPT = """
@@ -202,7 +202,7 @@ def energy_agent_node(state: HouseState)-> HouseState:
 
     #parse json as llm returns string
     try:
-        result = json.loads(response_text)
+        result = json.loads(clean_json(response_text))
 
         #energy analysis
         state["energy_issue"] = result.get("energy_issue", "Unknown")

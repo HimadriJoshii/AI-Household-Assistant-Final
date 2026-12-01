@@ -195,6 +195,13 @@ Response: {"intent": []}
 
 #importing the library
 import json
+import re
+
+def clean_json(text):
+    """Return only the text between the first '{' and the last '}' so that a
+    reply wrapped in a Markdown code fence can still be parsed."""
+    m = re.search(r"\{.*\}", text, re.S)
+    return m.group() if m else text
 
 def intent_query_agent(state: HouseState) -> HouseState:
     response = llm.invoke([
@@ -203,7 +210,7 @@ def intent_query_agent(state: HouseState) -> HouseState:
     ])
 
     try:
-        parsed_response = json.loads(response.content)
+        parsed_response = json.loads(clean_json(response.content))
         state["intent"] = list(set(parsed_response.get("intent", []))) #to ensure it doesn't return duplicate values
     except json.JSONDecodeError:
         print("Error: Could not parse JSON response from LLM.")

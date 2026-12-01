@@ -1,7 +1,7 @@
 import json
 
 from langchain_core.messages import SystemMessage, HumanMessage #system message:system prompt, Human Message: Human prompt
-from intent_ai_agent import HouseState, llm
+from intent_ai_agent import HouseState, llm, clean_json
 
 RECOMMENDATION_AGENT_PROMPT = """
 You are the Recommendation Agent in a smart Household AI Assistant.
@@ -101,7 +101,7 @@ def recommendation_agent(state: HouseState) -> HouseState:
   ])
   
   try:
-    result = json.loads(response.content)
+    result = json.loads(clean_json(response.content))
     state["recommendations"] = result.get("recommendations", [])
 
   except json.JSONDecodeError:
