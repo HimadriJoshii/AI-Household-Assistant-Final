@@ -10,7 +10,7 @@
  * your backend's deployed URL, e.g. https://your-backend.vercel.app
  * ----------------------------------------------------------------------
  */
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 // The login token lives in localStorage so you stay logged in after a refresh
 export const getToken = () => localStorage.getItem("token");
